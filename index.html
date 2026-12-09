@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
+    #more-work { margin-top: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 6rem; }
+    #work { scroll-margin-top: 4rem; }
+    #work .bento-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     #contact-actions[hidden], #contact-email-panel[hidden] { display: none; }
     #contact-actions .contact-link { appearance: none; font-family: inherit; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; width: 100%; cursor: pointer; }
     #contact-actions .contact-link:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
@@ -38,7 +41,7 @@
       <li><a href="freelance.html">Freelance</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -164,33 +167,10 @@
         <span class="section-label">Selected work</span>
         <h2 class="section-heading">Things I've made <em>better.</em></h2>
       </div>
-      <a href="#contact" class="view-all">Get in touch →</a>
+      <a href="#more-work" class="view-all">More projects ↓</a>
     </div>
 
     <div class="bento-grid">
-
-      <!-- Cookes Shopify case study -->
-      <div class="reveal bento-span-full">
-        <a href="cookes-shopify-case-study.html" class="bento-card full-width">
-          <div class="card-img">
-            <img src="cookes-shopify-map.webp" width="1220" height="609" alt="Interactive Cookes history map with New Zealand project pins" loading="lazy">
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-num">01</span>
-              <span class="card-cat">B2B ecommerce · Content design</span>
-            </div>
-            <h3 class="card-title">Cookes<br><em>Shopify rebuild</em></h3>
-            <p class="card-desc">An end-to-end storefront build covering product discovery, service navigation and editorial pages, including an interactive 115-year history.</p>
-            <div class="card-tags">
-              <span class="exp-tag">Shopify</span>
-              <span class="exp-tag">Plytix PIM</span>
-              <span class="exp-tag">Editorial Design</span>
-            </div>
-            <span class="card-link">View case study →</span>
-          </div>
-        </a>
-      </div>
 
       <!-- Hunza — full width -->
       <div class="reveal bento-span-full">
@@ -200,7 +180,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-num">02</span>
+              <span class="card-num">01</span>
               <span class="card-cat">UX/UI · Web Development · 6-month solo rebuild</span>
             </div>
             <h3 class="card-title">Hunza & LuxR<br><em>Website Redesign</em></h3>
@@ -229,7 +209,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-num">03</span>
+              <span class="card-num">02</span>
               <span class="card-cat">B2B UX/UI · 6-month Internship</span>
             </div>
             <h3 class="card-title">Automote<br><em>Dealer Platform</em></h3>
@@ -256,7 +236,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-num">04</span>
+              <span class="card-num">03</span>
               <span class="card-cat">UX Research · Mobile · Capstone</span>
             </div>
             <h3 class="card-title">Splashy<br><em>Kids Sustainability App</em></h3>
@@ -267,6 +247,39 @@
               <span class="exp-tag">UX Research</span>
               <span class="exp-tag">Figma</span>
               <span class="exp-tag">Illustration</span>
+            </div>
+            <span class="card-link">View case study →</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="work-header reveal" id="more-work">
+      <div>
+        <span class="section-label">More projects</span>
+        <h2 class="section-heading">Web, print &amp; <em>campaigns.</em></h2>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Cookes Shopify case study -->
+      <div class="reveal bento-span-full">
+        <a href="cookes-shopify-case-study.html" class="bento-card full-width">
+          <div class="card-img">
+            <img src="cookes-shopify-map.webp" width="1220" height="609" alt="Interactive Cookes history map with New Zealand project pins" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-num">04</span>
+              <span class="card-cat">B2B ecommerce · Content design</span>
+            </div>
+            <h3 class="card-title">Cookes<br><em>Shopify rebuild</em></h3>
+            <p class="card-desc">An end-to-end storefront build covering product discovery, service navigation and editorial pages, including an interactive 115-year history.</p>
+            <div class="card-tags">
+              <span class="exp-tag">Shopify</span>
+              <span class="exp-tag">Plytix PIM</span>
+              <span class="exp-tag">Editorial Design</span>
             </div>
             <span class="card-link">View case study →</span>
           </div>
@@ -483,9 +496,22 @@
     const hamburger = document.getElementById('hamburger');
     const drawer = document.getElementById('mobileDrawer');
     const drawerClose = document.getElementById('drawerClose');
-    hamburger.addEventListener('click', () => drawer.classList.add('open'));
-    drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+    function closeDrawer(returnFocus = false) {
+      drawer.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (returnFocus) hamburger.focus();
+    }
+    hamburger.addEventListener('click', () => {
+      hamburger.setAttribute('aria-expanded', String(drawer.classList.contains('open')));
+      if (drawer.classList.contains('open')) drawerClose.focus();
+    });
+    drawerClose.addEventListener('click', () => closeDrawer(true));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeDrawer()));
+    drawer.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer(true);
+    });
 
     // Reveal on scroll
     const reveals = document.querySelectorAll('.reveal');
