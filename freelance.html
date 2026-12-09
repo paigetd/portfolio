@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance design &amp; content | Paige Simm</title><meta name="description" content="Remote freelance editorial design, catalogue layout, web copy and CMS updates from Auckland, New Zealand.">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="freelance.css">
+</head>
+<body><a class="f-skip" href="#main">Skip to content</a>
+<header class="f-header"><div class="f-wrap"><a class="f-brand" href="freelance.html">Paige Simm<span>.</span></a><nav aria-label="Main"><a href="freelance.html#samples">Work samples</a><a href="freelance.html#contact">Get in touch</a></nav></div></header>
+<main id="main">
+<section class="f-hero"><div class="f-wrap f-hero-grid"><div><p class="f-kicker">Freelance · Auckland, NZ</p><h1>Web, editorial<br> &amp; <em>print design.</em></h1><p class="f-lead">I design catalogues and publications, write and lay out web pages, and make technical information easier to use.</p><div class="f-actions"><a class="f-btn" href="#samples">See work samples <span aria-hidden="true">↓</span></a><a class="f-textlink" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div></div>
+<aside class="f-availability"><p class="f-kicker">Availability</p><p>Remote freelance and contract work from New Zealand.</p><p>Best fit: well-scoped projects I can take on in NZ evenings, with timing agreed up front.</p></aside></div></section>
+<section class="f-section f-wrap" aria-labelledby="services-title"><p class="f-kicker">What I can take on</p><h2 id="services-title">Three ways I can help.</h2><div class="f-three">
+<article><span aria-hidden="true">01</span><h3>Catalogues &amp; editorial</h3><p>Product catalogues, annuals, brochures and technical guides. From rough content and tables to an editable InDesign file and print-ready PDF.</p></article>
+<article><span aria-hidden="true">02</span><h3>Web copy &amp; CMS fixes</h3><p>Rewrite a service page, organise a resource section or tidy up a batch of CMS pages. I can work with the components you already have.</p></article>
+<article><span aria-hidden="true">03</span><h3>Wireframes &amp; page layouts</h3><p>Desktop and mobile layouts for product, service and resource pages, with notes on hierarchy, content and how the components fit together.</p></article></div></section>
+<section class="f-section f-samples" id="samples"><div class="f-wrap"><p class="f-kicker">Selected samples</p><h2>How I work through a brief.</h2><p class="f-intro">Two self-initiated studies. Both use fictional content, so you can see the layout, copy and decisions without needing access to client files.</p><div class="f-grid"><article class="f-card"><a href="catalogue-design-study.html"><img src="freelance-catalogue-preview.svg" alt="Fictional field equipment catalogue spread with editorial page and a specification table" width="900" height="560"><div class="f-card-body"><p class="f-kicker">01 / Print &amp; editorial</p><h3>A catalogue people can scan</h3><p>A sample spread for a technical catalogue, with a table system made to survive real copy and layout changes.</p><span class="f-textlink">Read the study <span aria-hidden="true">↗</span></span></div></a></article><article class="f-card"><a href="resource-library-study.html"><img src="freelance-web-preview.svg" alt="Reconstructed desktop and mobile resource library screens side by side" width="900" height="560"><div class="f-card-body"><p class="f-kicker">02 / Web &amp; CMS</p><h3>Find the right guide, faster</h3><p>Desktop and mobile wireframes for a resource library that makes it clear which document you’re about to open.</p><span class="f-textlink">Read the study <span aria-hidden="true">↗</span></span></div></a></article></div></div></section>
+<section class="f-section f-contact" id="contact"><div class="f-wrap f-hero-grid"><div><p class="f-kicker">Get in touch</p><h2>Tell me what you’re working on.</h2><p>Send the rough scope, deadline and any files or links you can share. I’ll let you know if the work and timing are a fit.</p></div><div>      <div class="contact-links" id="contact-actions" hidden>
+        <button type="button" class="contact-link" data-contact-subject="" aria-controls="contact-email-panel">
+          Email me
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14L14 2M14 2H6M14 2v8"/></svg>
+        </button>
+        <button type="button" class="contact-link" data-contact-subject="CV request" aria-controls="contact-email-panel">
+          Request my CV
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14L14 2M14 2H6M14 2v8"/></svg>
+        </button>
+      </div>
+      <p id="contact-email-panel" hidden>
+        <a id="contact-email-link" class="contact-link"></a>
+      </p>
+      <noscript><p>Enable JavaScript to reveal the email address or request my CV.</p></noscript></div></div></section></main><footer class="f-foot"><div class="f-wrap"><span>Paige Simm · Auckland, New Zealand</span><a href="#main">Back to top ↑</a></div></footer>  <script>
+    (() => {
+      const actions = document.getElementById('contact-actions');
+      const panel = document.getElementById('contact-email-panel');
+      const link = document.getElementById('contact-email-link');
+      const buttons = actions.querySelectorAll('[data-contact-subject]');
+      buttons.forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+        button.addEventListener('click', event => {
+          if (!event.isTrusted) return;
+          const address = String.fromCharCode(112, 97, 105, 103, 101, 46, 115, 105, 109, 109, 64, 105, 99, 108, 111, 117, 100, 46, 99, 111, 109);
+          const subject = button.dataset.contactSubject;
+          buttons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+          link.textContent = subject ? 'Request my CV by email: ' + address : address;
+          link.href = 'mail' + 'to:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+          panel.hidden = false;
+          link.focus();
+        });
+      });
+      actions.hidden = false;
+    })();
+  </script></body></html>
